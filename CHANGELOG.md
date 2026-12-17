@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/SHANDZIN/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+* **YouTube:** Keep original Shorts sequence on OutOfMemoryError ([681cdee](https://github.com/SHANDZIN/morphe-patches/commit/681cdee3b4b1e48efb29cecb7f196ad9fb6e8889))
+
 ## 1.0.0 (2026-12-17)
 
 ### ⚠ BREAKING CHANGES
