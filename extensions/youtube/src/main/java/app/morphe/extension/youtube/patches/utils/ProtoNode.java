@@ -78,12 +78,24 @@ public final class ProtoNode {
      */
     @Nullable
     public static List<ProtoNode> parse(byte[] bytes) {
-        return parse(bytes, 0, bytes.length, null, 0);
+        return parse(bytes, true);
+    }
+
+    /**
+     * @param recursive If length delimited fields are also parsed as text or as a message.
+     *                  Pass false to only parse the fields of this message, without building
+     *                  the whole tree below it. The payload of a field can then be parsed
+     *                  on its own with {@link #getPayload()}.
+     * @return The fields of the message, or null if the bytes are not a valid proto message.
+     */
+    @Nullable
+    public static List<ProtoNode> parse(byte[] bytes, boolean recursive) {
+        return parse(bytes, 0, bytes.length, null, 0, recursive);
     }
 
     @Nullable
     private static List<ProtoNode> parse(byte[] bytes, int start, int end, @Nullable ProtoNode parent,
-                                         int depth) {
+                                         int depth, boolean recursive) {
         if (depth > MAX_DEPTH || start >= end || !isMessage(bytes, start, end)) {
             return null;
         }
@@ -116,10 +128,10 @@ public final class ProtoNode {
 
                 ProtoNode node = new ProtoNode(parent, WireFormat.getTagFieldNumber(tag), bytes,
                         tagStart, valueStart, valueEnd, lengthDelimited);
-                if (lengthDelimited) {
+                if (lengthDelimited && recursive) {
                     node.text = decodeText(bytes, valueStart, valueEnd, false);
                     if (node.text == null) {
-                        node.children = parse(bytes, valueStart, valueEnd, node, depth + 1);
+                        node.children = parse(bytes, valueStart, valueEnd, node, depth + 1, true);
                     }
                 }
                 nodes.add(node);

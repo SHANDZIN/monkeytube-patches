@@ -872,7 +872,11 @@ public final class ShortsFilter extends Filter {
                 return null;
             }
 
-            List<ProtoNode> message = ProtoNode.parse(response.toByteArray());
+            // Only the entries of the sequence are needed here, and each entry is
+            // parsed on its own below. Parsing the whole response recursively
+            // builds a node tree of every Short in the sequence and can exhaust
+            // the heap, so parse only the fields of the response itself.
+            List<ProtoNode> message = ProtoNode.parse(response.toByteArray(), false);
             if (message == null) {
                 return null;
             }
@@ -910,6 +914,10 @@ public final class ShortsFilter extends Filter {
         } catch (Exception ex) {
             Logger.printException(() -> "filterSequenceResponse failure", ex);
             return null;
+        } catch (OutOfMemoryError ex) {
+            // Keep the original response instead of crashing. Do not log here,
+            // as logging allocates memory while the heap is exhausted.
+            return null;
         }
     }
 
@@ -920,7 +928,7 @@ public final class ShortsFilter extends Filter {
      */
     @Nullable
     private static List<ProtoNode> getMessage(byte[] message) {
-        return parseMessagePath(ProtoNode.parse(message), REEL_WATCH_ENDPOINT_PATH);
+        return parseMessagePath(ProtoNode.parse(message, false), REEL_WATCH_ENDPOINT_PATH);
     }
 
     /**
@@ -961,7 +969,7 @@ public final class ShortsFilter extends Filter {
     @Nullable
     private static List<ProtoNode> parseMessageField(@Nullable List<ProtoNode> message, int fieldNumber) {
         ProtoNode field = ProtoNode.field(message, fieldNumber);
-        return field == null ? null : ProtoNode.parse(field.getPayload());
+        return field == null ? null : ProtoNode.parse(field.getPayload(), false);
     }
 
     /**
@@ -984,7 +992,7 @@ public final class ShortsFilter extends Filter {
      */
     @Nullable
     private static byte[] removeField(byte[] message, int[] path, int depth) throws IOException {
-        List<ProtoNode> fields = ProtoNode.parse(message);
+        List<ProtoNode> fields = ProtoNode.parse(message, false);
         ProtoNode field = ProtoNode.field(fields, path[depth]);
         if (field == null) {
             return null;
