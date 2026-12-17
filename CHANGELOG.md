@@ -1,3 +1,14 @@
+## [1.1.0](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.0.1...v1.1.0) (2026-12-17)
+
+### ✨ New Features
+
+* Rebrand patch bundle as MonkeyTube ([9727ea1](https://github.com/SHANDZIN/monkeytube-patches/commit/9727ea1152d28b740aaded57c743c3f44b4a7c8c))
+
+### 🐛 Bug Fixes
+
+* Correct patches list marker format in README ([6d2ac0d](https://github.com/SHANDZIN/monkeytube-patches/commit/6d2ac0d8988423be0059d2ba3c170958cc66f1c9))
+* Restore patches list markers in README ([36736e2](https://github.com/SHANDZIN/monkeytube-patches/commit/36736e21e9aff24414cf7215c94a7ec66bcdf218))
+
 ## [1.0.1](https://github.com/SHANDZIN/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-17)
 
 ### 🐛 Bug Fixes
