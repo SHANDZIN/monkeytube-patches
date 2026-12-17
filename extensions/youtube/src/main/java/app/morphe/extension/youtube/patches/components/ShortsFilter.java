@@ -915,8 +915,9 @@ public final class ShortsFilter extends Filter {
             Logger.printException(() -> "filterSequenceResponse failure", ex);
             return null;
         } catch (OutOfMemoryError ex) {
-            // Keep the original response instead of crashing. Do not log here,
-            // as logging allocates memory while the heap is exhausted.
+            // Keep the original response instead of crashing, including when
+            // serializing or writing it back runs out of memory. Do not log
+            // here, as logging allocates memory while the heap is exhausted.
             return null;
         }
     }
