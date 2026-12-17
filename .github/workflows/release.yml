@@ -2,11 +2,6 @@ name: Release
 
 on:
   workflow_dispatch:
-    inputs:
-      send_fcm:
-        description: 'Send FCM push notification'
-        type: boolean
-        default: true
   push:
     branches:
       - main
@@ -45,12 +40,33 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Fork-only: generate an ephemeral Ed25519 signing keypair for this
+      # release. The public key is committed with the release metadata so
+      # Morphe Manager can verify the bundle; the private key never leaves
+      # the runner. Each release therefore has a new signer, which Manager
+      # asks the user to confirm before updating.
+      - name: Generate signing key
+        run: |
+          openssl genpkey -algorithm ED25519 -out /tmp/morphe-signing.pem
+          openssl pkey -in /tmp/morphe-signing.pem -pubout -outform DER -out /tmp/morphe-signing.pub.der
+          openssl pkcs8 -topk8 -nocrypt -in /tmp/morphe-signing.pem -outform DER -out /tmp/morphe-signing.key.der
+          python3 - <<'PY'
+          import base64, os, pathlib
+          pub = pathlib.Path('/tmp/morphe-signing.pub.der').read_bytes()[-32:]
+          key = pathlib.Path('/tmp/morphe-signing.key.der').read_bytes()[-32:]
+          pathlib.Path('morphe-signing.pub').write_text(base64.b64encode(pub).decode() + '\n')
+          key_b64 = base64.b64encode(key).decode()
+          print(f'::add-mask::{key_b64}')
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              f.write(f'MORPHE_SIGNING_KEY={key_b64}\n')
+          PY
+
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
         id: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
+          MORPHE_SIGNING_KEY: ${{ env.MORPHE_SIGNING_KEY }}
           # Recompresses the patches file with Zopfli, see patches/build.gradle.kts.
           ORG_GRADLE_PROJECT_zopfliIterations: 15
 
@@ -60,46 +76,3 @@ jobs:
         with:
           subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
-
-      - name: Generate website deploy token
-        if: steps.release.outputs.new_release_published == 'true'
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          client-id: ${{ vars.MORPHE_AAMATT_APP_ID }}
-          private-key: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
-          owner: MorpheApp
-
-      - name: Trigger website deploy
-        if: steps.release.outputs.new_release_published == 'true'
-        uses: actions/github-script@v9
-        with:
-          github-token: ${{ steps.app-token.outputs.token }}
-          script: |
-            await github.rest.repos.createDispatchEvent({
-              owner: 'MorpheApp',
-              repo: 'morphe-website',
-              event_type: 'trigger-deploy'
-            })
-
-      - name: Wait before sending FCM
-        if: steps.release.outputs.new_release_published == 'true' && (github.event_name == 'push' || inputs.send_fcm == true)
-        run: sleep 300
-
-      - name: Setup Python for FCM
-        if: steps.release.outputs.new_release_published == 'true' && (github.event_name == 'push' || inputs.send_fcm == true)
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-
-      - name: Send FCM push notification
-        if: steps.release.outputs.new_release_published == 'true' && (github.event_name == 'push' || inputs.send_fcm == true)
-        env:
-          FCM_PROJECT_ID: ${{ secrets.FCM_PROJECT_ID }}
-          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
-          FCM_TYPE: bundle_update
-          FCM_VERSION: ${{ steps.release.outputs.new_release_version }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          pip install cryptography
-          python3 .github/scripts/send_fcm.py
