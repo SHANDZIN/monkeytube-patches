@@ -12,5 +12,5 @@ Add this repository as a patch source in Morphe Manager to use the bundle.
 
 ## 🩹 Patches list
 
-<!-- PATCHES_START [EXPANDED] -->
+<!-- PATCHES_START EXPANDED -->
 <!-- PATCHES_END -->
