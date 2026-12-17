@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-17T20:27:31",
-  "description": "## [1.1.0](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.0.1...v1.1.0) (2026-12-17)\n\n### ✨ New Features\n\n* Rebrand patch bundle as MonkeyTube ([9727ea1](https://github.com/SHANDZIN/monkeytube-patches/commit/9727ea1152d28b740aaded57c743c3f44b4a7c8c))\n\n### 🐛 Bug Fixes\n\n* Correct patches list marker format in README ([6d2ac0d](https://github.com/SHANDZIN/monkeytube-patches/commit/6d2ac0d8988423be0059d2ba3c170958cc66f1c9))\n* Restore patches list markers in README ([36736e2](https://github.com/SHANDZIN/monkeytube-patches/commit/36736e21e9aff24414cf7215c94a7ec66bcdf218))",
-  "download_url": "https://github.com/SHANDZIN/monkeytube-patches/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-17T20:40:15",
+  "description": "## [1.2.0](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.1.0...v1.2.0) (2026-12-17)\n\n### ✨ New Features\n\n* Point bundle metadata at MonkeyTube repository ([78577c3](https://github.com/SHANDZIN/monkeytube-patches/commit/78577c30e2324f61f47fd5398d36539bf792490d))",
+  "download_url": "https://github.com/SHANDZIN/monkeytube-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0",
-  "public_key": "pF/Wry6cZhbowgiBAO0ebMpK56fqU+kvVk9QnvqoOqU="
+  "version": "1.2.0",
+  "public_key": "t5VO2EF1nimh2eFJ0biJog0SKxCtFmhmWtTTdcSvMFc="
 }

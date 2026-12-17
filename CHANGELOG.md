@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.1.0...v1.2.0) (2026-12-17)
+
+### ✨ New Features
+
+* Point bundle metadata at MonkeyTube repository ([78577c3](https://github.com/SHANDZIN/monkeytube-patches/commit/78577c30e2324f61f47fd5398d36539bf792490d))
+
 ## [1.1.0](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.0.1...v1.1.0) (2026-12-17)
 
 ### ✨ New Features
