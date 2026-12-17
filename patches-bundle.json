@@ -1,8 +1,1 @@
-{
-  "created_at": "2026-12-17T19:47:08",
-  "description": "## [1.0.1](https://github.com/SHANDZIN/morphe-patches/compare/v1.0.0...v1.0.1) (2026-12-17)\n\n### 🐛 Bug Fixes\n\n* **YouTube:** Keep original Shorts sequence on OutOfMemoryError ([681cdee](https://github.com/SHANDZIN/morphe-patches/commit/681cdee3b4b1e48efb29cecb7f196ad9fb6e8889))",
-  "download_url": "https://github.com/SHANDZIN/morphe-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
-  "signature_download_url": "",
-  "version": "1.0.1",
-  "public_key": "ySLXa2C8xydoaErMifkDbDbEHnNTJXZTtC8Vd6ygp9g="
-}
+{"created_at":"2026-12-17T19:47:08","description":"## [1.0.1](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.0.0...v1.0.1) (2026-12-17)\n\n### 🐛 Bug Fixes\n\n* **YouTube:** Keep original Shorts sequence on OutOfMemoryError ([681cdee](https://github.com/SHANDZIN/monkeytube-patches/commit/681cdee3b4b1e48efb29cecb7f196ad9fb6e8889))","download_url":"https://github.com/SHANDZIN/monkeytube-patches/releases/download/v1.0.1/patches-1.0.1.mpp","public_key":"ySLXa2C8xydoaErMifkDbDbEHnNTJXZTtC8Vd6ygp9g=","signature_download_url":"","version":"1.0.1"}
