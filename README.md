@@ -11,3 +11,6 @@ MonkeyTube is a fork of Morphe Patches, which is based on the prior work of ReVa
 Add this repository as a patch source in Morphe Manager to use the bundle.
 
 ## 🩹 Patches list
+
+<!-- PATCHES_START [EXPANDED] -->
+<!-- PATCHES_END -->
