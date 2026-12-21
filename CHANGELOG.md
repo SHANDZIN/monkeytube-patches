@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.2.0...v1.2.1) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* **YouTube:** Start media session for inline feed videos opened in watch player ([f15766e](https://github.com/SHANDZIN/monkeytube-patches/commit/f15766e1acfd95618fa9d4bcbbaa420a98db7a12))
+
 ## [1.2.0](https://github.com/SHANDZIN/monkeytube-patches/compare/v1.1.0...v1.2.0) (2026-12-17)
 
 ### ✨ New Features
